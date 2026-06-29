@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>高考志愿的底层逻辑：不是选专业，是做资源配置</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;background:#f7f6f2;color:#1f2937;line-height:1.8;padding:0}
+.container{max-width:720px;margin:0 auto;padding:32px 20px 60px}
+
+/* hero */
+.hero{text-align:center;padding:40px 0 32px}
+.hero .tag{display:inline-block;font-size:11px;color:#6b7280;background:#e8e5dd;padding:2px 12px;border-radius:20px;margin-bottom:16px;letter-spacing:1px}
+.hero h1{font-size:clamp(22px,4vw,28px);font-weight:700;color:#1a1a2e;line-height:1.4;margin-bottom:8px}
+.hero .meta{font-size:13px;color:#9ca3af;margin-top:12px}
+.hero .meta span{margin:0 6px}
+.hero .divider{width:48px;height:2px;background:#d1cdc4;margin:20px auto;border-radius:2px}
+
+/* blockquote */
+.bq{border-left:3px solid #7c3aed;padding:12px 0 12px 20px;margin:24px 0;background:#f5f3ff;border-radius:0 8px 8px 0}
+.bq p{font-size:14px;color:#4c3b7a;font-style:italic}
+
+/* heading */
+h2{font-size:18px;font-weight:700;color:#1a1a2e;margin:36px 0 12px;padding-bottom:6px;border-bottom:1.5px solid #e5e3da;display:flex;align-items:center;gap:8px}
+h2 .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#7c3aed;color:#fff;font-size:12px;flex-shrink:0}
+h3{font-size:15px;font-weight:600;color:#6d28d9;margin:20px 0 8px}
+
+/* paragraph */
+p{font-size:15px;margin:12px 0;color:#374151}
+p strong{color:#1a1a2e}
+
+/* callout */
+.callout{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:16px 18px;margin:20px 0}
+.callout p{font-size:14px;color:#92400e;margin:0}
+
+/* card list */
+.card{border:1px solid #e5e3da;border-radius:12px;padding:0;margin:20px 0;overflow:hidden}
+.card-item{padding:16px 18px;border-bottom:1px solid #f0efe9}
+.card-item:last-child{border-bottom:none}
+.card-item .card-tag{font-size:11px;font-weight:600;display:inline-block;padding:2px 10px;border-radius:12px;margin-bottom:6px}
+.card-item .card-title{font-size:15px;font-weight:600;color:#1a1a2e;margin-bottom:4px}
+.card-item .card-desc{font-size:14px;color:#6b7280}
+.tag-purple{background:#ede9fe;color:#6d28d9}
+.tag-blue{background:#dbeafe;color:#1d4ed8}
+.tag-green{background:#d1fae5;color:#065f46}
+.tag-amber{background:#fef3c7;color:#92400e}
+
+/* key insight */
+.insight{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:16px 18px;margin:20px 0}
+.insight p{font-size:14px;color:#065f46;margin:0}
+.insight strong{color:#166534}
+
+/* footer */
+.footer{text-align:center;padding:32px 0 0;border-top:1px solid #e5e3da;margin-top:40px}
+.footer p{font-size:12px;color:#9ca3af;margin:2px 0}
+.footer a{color:#6b7280;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+  <h1>高考志愿的底层逻辑：<br>不是选专业，是做资源配置</h1>
+  <div class="meta">创作者：River <span>·</span> 2026.06.29</div>
+  <div class="divider"></div>
+</div>
+
+<!-- Lead -->
+<p>高考志愿这件事，大部分人都在焦虑"分有没有用尽""专业有没有选对"。这些焦虑催生了十亿级的志愿填报咨询市场——但很遗憾，大部分咨询也在焦虑同一层的事。</p>
+
+<p>核心问题不在于你选了哪个专业，而在于：<strong>你有没有想清楚志愿的本质是什么。</strong></p>
+
+<div class="bq">
+  <p>志愿填报的本质，是国家把一部分资源配置权从顶层计划者手中，交还给了每个家庭。让你用分散的、在地的信息优势，做一次微观层面的供需校准。</p>
+</div>
+
+<p>几十年前强制分配的时代，解决的是"有没有人干"。今天让你自己填，是因为产业复杂度已经突破临界点——顶层没能力精确预测每个细分领域十年后的人才缺口。强行分配，必然错配。</p>
+
+<p>把对物理有禀赋的人塞进化工系，把对文字敏感的人赶到机械车间。这种错配，拉长到一代人尺度上，就是整个社会创新能力的慢性损耗。所以这个权力，还给你了。</p>
+
+<p class="insight" style="background:#f5f3ff;border-color:#c4b5fd"><strong>一句话说透：</strong>你不是在选一个专业读四年书，你是在做一次关乎未来20年的人生关键布局。</p>
+
+<h2><span class="num">1</span>三条资源配置线</h2>
+
+<p>既然是资源配置，那就要搞清楚：你在配置什么？</p>
+
+<p>答案不复杂——三样东西：<strong>家庭能给你的路线、城市能给你的生态、学校能给你的行业入口。</strong>平衡好这三条线，志愿就填对了七八成。</p>
+
+<div class="card">
+
+  <div class="card-item">
+    <span class="card-tag tag-purple">第一条线</span>
+    <div class="card-title">家庭路线资源</div>
+    <div class="card-desc">你父母和近亲在特定领域长期浸泡出来的认知、规矩和对行业周期的直觉。如果你完全绕开家庭积累，选一个毫无关联的赛道，等于放弃二十年的隐形传承，起步成本高出许多。</div>
+  </div>
+
+  <div class="card-item">
+    <span class="card-tag tag-blue">第二条线</span>
+    <div class="card-title">城市发展资源</div>
+    <div class="card-desc">未来7-10年，城市的分化会比今天大得多。选城市本质上是在选一个能低成本融入行业协作网络的入口。制造业集群城市你学到的是供应链思维，文创互联网城市你接触的是产品迭代逻辑。</div>
+  </div>
+
+  <div class="card-item">
+    <span class="card-tag tag-green">第三条线</span>
+    <div class="card-title">学校行业资源</div>
+    <div class="card-desc">每一所有行业背景的院校背后都长着一套完整的产业根系。校友圈层、教授横向课题、定向校招管道——这些东西构成的半封闭信息场，比课堂知识值钱得多。</div>
+  </div>
+
+</div>
+
+<h2><span class="num">2</span>AI时代，知识已经不值钱了</h2>
+
+<p>很多人还在用"哪个专业好就业"的旧框架思考。但这个框架的前提——知识是稀缺的——在AI时代已经不成立了。</p>
+
+<p>大一课堂上学到的原理和模型，可能从你学的那一天起就已经被业界淘汰。四年后，用知识解决问题这件事变得随处可得。今天如果还有大学从教敲代码开始讲计算机，四年后这门课的知识价值已经趋近于零。</p>
+
+<div class="callout">
+  <p><strong>假传万卷书，真传一句话：</strong>单纯把知识装进脑袋，边际效用已经降到历史低点。真正能让你在未来站稳脚跟的，是你通过家庭路线、城市生态和学校行业网络这三条管道，所吸纳的隐性能力和资源调度意识。</p>
+</div>
+
+<p>你去看那些成长迅速的人，他们的优势从来不是比你知道得多，而是很早就知道在哪个节点上对接资源、在哪里能听到真实的行业信号。</p>
+
+<h2><span class="num">3</span>三个实操追问</h2>
+
+<p>别纠结"哪个专业热门"，也别被"兴趣导向"这种鸡汤带偏。把方向拉回资源层面，问自己三个问题：</p>
+
+<p><strong>1. 家里能给我什么方向的指引？</strong> 盘点你家里有人深耕的领域，让志愿和它保持承接关系，远比盲追热门扎实。</p>
+
+<p><strong>2. 这个城市未来7年会长成什么样？</strong> 实习机会、校招岗位、课外项目——都和城市产业生态深度绑定。选错了城市等于选错了练级地图。</p>
+
+<p><strong>3. 这所学校在哪个行业有话语权？</strong> 有些学校在特定领域有统治力，带给你师兄师姐遍布电网、通信、建筑行业的确定性——这比综合排名靠前但行业根基弱的名校实际得多。</p>
+
+<div class="insight">
+  <p><strong>总结：</strong>志愿填报不是在给四年大学生活画地图，你是在给未来20年选一个起点。<strong>选对资源入口，比选对专业重要十倍。</strong>因为专业可以转，城市很难低成本流动，而家庭积累的隐性传承——错过了就是错过了。</p>
+</div>
+
+<div class="footer">
+  <p style="color:#d1cdc4">仅供参考，不作为任何投资或决策建议</p>
+</div>
+
+</div>
+</body>
+</html>
